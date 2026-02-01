@@ -47,7 +47,6 @@ const getRandomWord = () => {
       console.log(err)
     }
 
-
 }
 
 const word = getRandomWord()
