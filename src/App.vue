@@ -8,6 +8,10 @@ import { ref } from 'vue'
 
 const results = ref([])
 
+//if this value is true, this will change css id of a <p>, and a "word not in a list" popup will appear
+const notInAList = ref(false)
+
+//makes "you win" popup on win
 const gameOverWin = () => {
   document.getElementById('win').style.opacity= '1'
   
@@ -16,11 +20,16 @@ const gameOverWin = () => {
     }
 }
 
+//makes "game over" popup on lose
 const gameOverLose = () => {
   document.getElementById('lose').style.opacity= '1'
 }
 
-
+/*
+getResult() is the main game loop. It checks for values in the results array, which are emitted from the MainGame component.
+values can be: true meaning the word has been found, false meaning it has not been found, and a string "game over" if the game is is over.
+Length of result is also important as it is used to lock and unlock columns after input.
+*/
 const getResult = (value) => {
   if (value != true && results.value.length == 5) {
     gameOverLose()
@@ -50,20 +59,19 @@ const getRandomWord = () => {
 }
 
 const word = getRandomWord()
-
+console.log("Answer: " + word) //console cheat
 const displayedWord = word.toUpperCase()
 
 </script>
 
 <template>
-
   <div>
     <p class="topElement" id="win">You won 🎉</p>
-    <p class="topElement" id="noElement">not in word list!</p>
+    <p class="topElement"
+    :id="notInAList == true
+        ? 'noElement' : ''">not in word list!</p>
     <p class="topElement" id="lose">Game over! Correct word: {{ displayedWord }}</p>
   </div>
-
-  <!--<InsertWord/> -->
 
   <!--
   <div v-for="n in 5" :key="n + 1">
@@ -71,13 +79,13 @@ const displayedWord = word.toUpperCase()
   </div>
   -->
 
-  <MainGame @result="getResult" :desiredWord="word" :readOnly="results.length !== 0"/>
-  <MainGame @result="getResult" :desiredWord="word" :readOnly="results.length !== 1"/>
-  <MainGame @result="getResult" :desiredWord="word" :readOnly="results.length !== 2"/>
-  <MainGame @result="getResult" :desiredWord="word" :readOnly="results.length !== 3"/>
-  <MainGame @result="getResult" :desiredWord="word" :readOnly="results.length !== 4"/>
-  <MainGame @result="getResult" :desiredWord="word" :readOnly="results.length !== 5"/>
-  <Keyboard/>
+  <MainGame @result="getResult" @wrongWord="notInAList = $event" :desiredWord="word" :readOnly="results.length !== 0"/>
+  <MainGame @result="getResult" @wrongWord="notInAList = $event" :desiredWord="word" :readOnly="results.length !== 1"/>
+  <MainGame @result="getResult" @wrongWord="notInAList = $event" :desiredWord="word" :readOnly="results.length !== 2"/>
+  <MainGame @result="getResult" @wrongWord="notInAList = $event" :desiredWord="word" :readOnly="results.length !== 3"/>
+  <MainGame @result="getResult" @wrongWord="notInAList = $event" :desiredWord="word" :readOnly="results.length !== 4"/>
+  <MainGame @result="getResult" @wrongWord="notInAList = $event" :desiredWord="word" :readOnly="results.length !== 5"/>
+  <!--WIP <Keyboard/> -->
 </template>
 
 <style scoped>
@@ -93,5 +101,10 @@ const displayedWord = word.toUpperCase()
   opacity: 0;
   transition: 0.5s ease-in-out;
 }
+
+#noElement {
+  opacity: 1;
+}
+
 
 </style>

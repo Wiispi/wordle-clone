@@ -3,6 +3,7 @@ import { ref, nextTick } from 'vue'
 import list from '../data/wordle-La.txt?raw'
 import secondList from '../data/wordle-Ta.txt?raw'
 
+
 const props = defineProps({
     readOnly: {
         type: Boolean,
@@ -18,11 +19,19 @@ const props = defineProps({
 
 const avalibleWords = list.split("\n") 
 const avalibleWordsSecondList = secondList.split("\n")
-
 const word = props.desiredWord
 
 
-const emit = defineEmits(['result', 'test'])
+const emit = defineEmits(['result', 'wrongWord'])
+
+//makes it possible for css to fade in "word not in a list" for 1.5s 
+const wrongWord = () => {
+    emit('wrongWord', true)
+
+    setTimeout(() => {
+        emit('wrongWord', false)
+    }, 1500);
+}
 
 /*checks wheater the entered word exist, then if it is correct and
 pushes it to letterCheck for the css animation to work */
@@ -67,7 +76,7 @@ const check = (input) => {
         
         
         } else {
-            console.log("word not in a list")
+            wrongWord()
         }
 
     } catch(err) {

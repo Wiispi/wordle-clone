@@ -1,18 +1,42 @@
 <script setup>
-
-
+import { ref } from 'vue'
 
 const keyboardFirstRow = ['Q','W','E','R','T','Y','U','I','O','P']
 const keyboardSecondRow = ['A','S','D','F','G','H','J','K','L']
 const keyboardThirdRow = ['Z','X','C','V','B','N','M']
 
+/* WIP
+const keyboardLayout = [
+    '1QWERTYUIOP',
+    '2ASDFGHJKL',
+    '3ZXCVBNM'
+]
 
-/*
-this component takes an object as a props
-the array contains green and yellow letters
+const keyboardArray = ref([])
 
-if keyboard includes a green/yellow letter, it displays the color
+const getKeyboardObject = () => {
+
+    for(let i = 0; i < keyboardLayout.length; i++) {
+        var tempArray = keyboardLayout[i]
+        tempArray = tempArray.split('')
+        console.log('tempArray: ' + tempArray)
+
+        for(let i =0; i < tempArray.length - 1; i++) {
+            keyboardArray.value.push({
+                letter: tempArray[i + 1],
+                row: tempArray[0],
+                status: 'none'
+            })
+        }
+
+    }
+
+}
+getKeyboardObject()
+console.log(keyboardArray.value)
+console.log(keyboardArray.value[0].letter)
 */
+
 </script>
 
 
@@ -20,7 +44,7 @@ if keyboard includes a green/yellow letter, it displays the color
 <template>
     <section id="wholeKeyboard">
         
-        <div>
+        <div id="containKeyboard">
             <div id="keyboard" v-for="key in keyboardFirstRow">
                 <button class="key">{{ key }}</button>
             </div>
@@ -42,17 +66,20 @@ if keyboard includes a green/yellow letter, it displays the color
 
 <style scoped>
 
+
 #keyboard {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    white-space: pre;
+
+    width: 45px;
+
 }
 
 .key {
     display: inline;
-    padding: 0.7rem;
-    margin: 2.5px;
+    padding: 12px;
+    margin-top: 10px;
 }
 
 #wholeKeyboard {
